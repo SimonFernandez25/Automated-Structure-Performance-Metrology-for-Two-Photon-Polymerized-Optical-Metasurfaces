@@ -1,22 +1,48 @@
-# Intentional-array microscopy classification
+# Site-level defect classification for two-photon polymerized metasurfaces
 
-This code implements the intentional-array microscopy pipeline from *Automated Structure-Performance Metrology for Two-Photon Polymerized Optical Metasurfaces*.
+Data and code for the microscopy classification in *Automated Structure–Performance Metrology for Two-Photon Polymerized Optical Metasurfaces*.
 
-## Run the pipeline
+## Contents
 
-Tested with Python 3.10. The three study micrographs in `inputs/` are already
-cropped to the array boundaries. For other images, crop to the lattice bounds
-and align rows and columns before running.
+```
+data/images/intentional/   three intentionally defective 21 x 21 arrays
+data/images/natural/       eleven natural height and scale arrays
+data/labels.csv            human visual grade of every site: Good, Missing, Fallen, Irregular, or Ungraded
+data/calibration.csv       lattice registration for the natural micrographs
+model/                     trained supervised classifier
+src/unsupervised.py        unsupervised pipeline
+src/train.py               supervised classifier: held-out evaluation and final model
+```
+
+`Ungraded` sites lie on write-field seams. They are not used for training or scoring but are kept because neighboring sites use them for context.
+
+## Run
+
+Tested with Python 3.13 and the pinned versions in `requirements.txt`.
 
 ```sh
 python -m pip install -r requirements.txt
-python pipeline.py inputs
+python src/unsupervised.py   # Table 1, and the unsupervised natural-array results
+python src/train.py          # Table 3, the supervised natural-array results, and model/
 ```
 
-The pipeline pools all three arrays. It creates a 21 by 21 grid per image,
-and extracts nominal 64 by 64 pixel tiles. It then runs Missing, Fallen,
-sharp-contrast, and local outlier factor stages in sequence. Assigned sites
-exit the pipeline. Sites still unassigned at the end are Good. The CSV records the array, one-based
-row and column, prediction, and decision stage in `outputs/site_predictions.csv`.
+Both scripts print confusion matrices and class metrics and write site-level predictions to `outputs/`. `train.py` predicts each natural array with a model trained on the intentional arrays and the other natural arrays, with the 10, 11, and 12 µm arrays withheld together, and then retrains on every graded site to produce `model/supervised_extratrees.joblib`.
 
-To export the crops, run `python segment.py inputs`.
+## Using the trained model
+
+```python
+import sys, joblib, pandas as pd
+sys.path.insert(0, "src")
+from site_features import site_features
+from train import decide
+
+saved = joblib.load("model/supervised_extratrees.joblib")
+sites = pd.read_csv("data/labels.csv").query("array == 'height_10um'")
+predicted = decide(saved["model"], site_features(sites))
+```
+
+New arrays need a row in `data/calibration.csv` and a site list with `array`, `row`, `col`, and `cohort` columns.
+
+## License
+
+MIT

@@ -1,0 +1,12 @@
+array,image_file,visible_rows,visible_cols,physical_row_start,physical_col_start,first_center_x,last_center_x,first_center_y,last_center_y,rotation_deg,crop_scale,refine_fraction
+height_06um,height_06um.jpg,21,19,1,2,45,1321,46,1500,0.0,0.78,0.16
+height_07um,height_07um.jpg,21,21,1,1,43,1112,57,1152,0.0,0.82,0.16
+height_08um,height_08um.jpg,21,21,1,1,34,1117,41,1133,0.0,0.82,0.16
+height_09um,height_09um.jpg,21,20,1,1,23,1079,40,1129,0.0,0.82,0.16
+height_10um,height_10um.jpg,21,21,1,1,14,438,11,436,0.0,0.86,0.16
+height_11um,height_11um.jpg,21,21,1,1,16,443,13,439,0.0,0.86,0.16
+height_12um,height_12um.jpg,21,21,1,1,14,448,14,440,0.0,0.86,0.16
+height_13um,height_13um.jpg,21,21,1,1,24,1080,44,1110,0.0,0.82,0.16
+scale_1p25,scale_1p25.jpg,17,17,1,1,16,558,19,556,0.0,0.84,0.16
+scale_0p50,scale_0p50.jpg,42,42,1,1,13,562,16,567,0.0,0.82,0.1
+height_14um,height_14um.jpg,21,21,1,1,15,547,20,564,0.0,0.84,0.16
